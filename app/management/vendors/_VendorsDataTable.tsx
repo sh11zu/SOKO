@@ -29,9 +29,9 @@ const columns: ColumnDef<Vendor>[] = [
   },
   {
     key: 'invoiceCount',
-    header: '',
+    header: 'Fact.',
     align: 'center',
-    width: 'w-14',
+    width: 'w-20',
     cell: row => <CountCell count={row.invoiceCount} />,
   },
 ]

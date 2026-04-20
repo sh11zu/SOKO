@@ -4,16 +4,25 @@ interface PageHeaderProps {
   title: string
   description?: string
   action?: React.ReactNode
+  italic?: boolean
   className?: string
 }
 
-export function PageHeader({ title, description, action, className }: PageHeaderProps) {
+export function PageHeader({ title, description, action, italic, className }: PageHeaderProps) {
   return (
     <div className={cn('flex items-start justify-between gap-4 mb-6', className)}>
       <div>
-        <h2 className="text-xl font-semibold text-text-primary">{title}</h2>
+        <h2
+          className={cn(
+            'text-[28px] text-[#f0f0f4] leading-none',
+            italic && 'italic',
+          )}
+          style={{ fontFamily: "'Metamorphous', serif", letterSpacing: '-0.02em' }}
+        >
+          {title}
+        </h2>
         {description && (
-          <p className="mt-1 text-sm text-text-muted">{description}</p>
+          <p className="mt-[5px] text-[13px] text-[#5e5e72]">{description}</p>
         )}
       </div>
       {action && <div className="shrink-0">{action}</div>}
@@ -32,9 +41,9 @@ export function SectionHeader({ title, description, action, className }: Section
   return (
     <div className={cn('flex items-center justify-between gap-4 mb-4', className)}>
       <div>
-        <h3 className="text-base font-semibold text-text-primary">{title}</h3>
+        <h3 className="text-base font-semibold text-[#f0f0f4]">{title}</h3>
         {description && (
-          <p className="text-xs text-text-muted mt-0.5">{description}</p>
+          <p className="text-xs text-[#5e5e72] mt-0.5">{description}</p>
         )}
       </div>
       {action && <div className="shrink-0">{action}</div>}

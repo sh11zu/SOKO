@@ -18,19 +18,22 @@ interface KPIStatCardProps {
 
 function KPIStatCard({ label, value, unit, trend, icon, accent }: KPIStatCardProps) {
   return (
-    <Card className="flex flex-col gap-4">
-      <div className="flex items-center justify-between">
-        <span className="text-xs font-medium uppercase tracking-wider text-text-muted">{label}</span>
-        <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${accent ? 'bg-accent/15 text-accent border border-accent/20' : 'bg-bg-elevated text-text-muted border border-bg-border'}`}>
+    <Card hover className="flex flex-col gap-[10px]">
+      <div className="flex items-start justify-between">
+        <span className="text-[12px] text-[#5e5e72]">{label}</span>
+        <div
+          className="w-[30px] h-[30px] rounded-[8px] flex items-center justify-center shrink-0 text-[#7c6af7] transition-colors text-[15px]"
+          style={{ background: 'rgba(124,106,247,0.1)', border: '1px solid rgba(124,106,247,0.2)' }}
+        >
           {icon}
         </div>
       </div>
       <div className="flex items-end justify-between gap-2">
         <div>
-          <p className="text-3xl font-bold text-text-primary tabular-nums leading-none">
+          <p className="text-[26px] font-bold text-[#f0f0f4] tabular-nums leading-none" style={{ letterSpacing: '-0.03em' }}>
             {value}
           </p>
-          {unit && <p className="text-xs text-text-muted mt-1">{unit}</p>}
+          {unit && <p className="text-[12px] text-[#5e5e72] mt-1">{unit}</p>}
         </div>
         {trend !== undefined && <TrendBadge trend={trend} />}
       </div>

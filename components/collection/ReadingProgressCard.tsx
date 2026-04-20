@@ -1,4 +1,3 @@
-import { BookOpen, CheckCircle2 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { SeriesStatusBadge, AudienceBadge } from '@/components/ui/Badge'
 import type { ReadingProgressItem } from '@/types'
@@ -14,76 +13,90 @@ export function ReadingProgressCard({ item }: ReadingProgressCardProps) {
   const isFinished = item.readVolumes >= item.ownedVolumes && item.ownedVolumes > 0
 
   return (
-    <div className={cn(
-      'rounded-xl bg-bg-card border shadow-card p-4 hover:shadow-card-hover transition-all duration-200',
-      isFinished ? 'border-emerald-400/20' : 'border-bg-border hover:border-bg-elevated',
-    )}>
-      {/* Header */}
-      <div className="flex items-start justify-between gap-2 mb-3">
+    <div
+      className="transition-all duration-200"
+      style={{
+        background: 'rgba(14,14,22,0.72)',
+        backdropFilter: 'blur(20px)',
+        border: isFinished
+          ? '1px solid rgba(52,211,153,0.22)'
+          : '1px solid rgba(42,42,58,0.7)',
+        borderRadius: 14,
+        padding: 16,
+        boxShadow: '0 2px 8px rgba(0,0,0,0.3)',
+      }}
+    >
+      <div className="flex gap-[13px]">
+        {/* Icon */}
+        <div
+          className="w-[38px] h-[38px] rounded-[11px] shrink-0 flex items-center justify-center text-base"
+          style={isFinished ? {
+            background: 'rgba(52,211,153,0.1)',
+            border: '1px solid rgba(52,211,153,0.25)',
+          } : {
+            background: 'rgba(124,106,247,0.1)',
+            border: '1px solid rgba(124,106,247,0.25)',
+          }}
+        >
+          {isFinished ? '✓' : '📖'}
+        </div>
+
         <div className="flex-1 min-w-0">
-          <p className="font-semibold text-sm text-text-primary leading-tight truncate">{item.seriesName}</p>
-          <p className="text-xs text-text-muted mt-0.5">{item.publisher.name}</p>
-        </div>
-        {isFinished ? (
-          <CheckCircle2 size={18} className="text-emerald-400 shrink-0" />
-        ) : (
-          <div className="w-8 h-8 rounded-lg bg-accent/10 border border-accent/20 flex items-center justify-center shrink-0">
-            <BookOpen size={14} className="text-accent" />
+          {/* Title + badges */}
+          <div className="flex flex-wrap items-center gap-[5px] mb-[5px]">
+            <span className="text-[13px] font-semibold text-[#f0f0f4]">{item.seriesName}</span>
+            <AudienceBadge audience={item.audience} />
+            <SeriesStatusBadge status={item.status} />
           </div>
-        )}
-      </div>
 
-      {/* Badges */}
-      <div className="flex items-center gap-1.5 mb-3">
-        <AudienceBadge audience={item.audience} />
-        <SeriesStatusBadge status={item.status} />
-      </div>
+          {/* Status pill */}
+          {isFinished ? (
+            <div
+              className="text-[11px] mb-2 inline-block px-2 py-0.5 rounded-[6px]"
+              style={{
+                color: '#34d399',
+                background: 'rgba(52,211,153,0.08)',
+                border: '1px solid rgba(52,211,153,0.2)',
+              }}
+            >
+              Série complète lue !
+            </div>
+          ) : (
+            <div className="mb-2">
+              <span
+                className="text-[11px] px-2 py-0.5 rounded-[6px]"
+                style={{
+                  background: 'rgba(124,106,247,0.1)',
+                  border: '1px solid rgba(124,106,247,0.2)',
+                  color: '#7c6af7',
+                }}
+              >
+                En cours · Tome {item.currentVolume ?? item.readVolumes}
+              </span>
+            </div>
+          )}
 
-      {/* Current volume */}
-      {item.currentVolume && !isFinished && (
-        <div className="flex items-center gap-2 mb-3 px-2 py-1.5 rounded-lg bg-accent/10 border border-accent/20">
-          <BookOpen size={12} className="text-accent" />
-          <span className="text-xs text-accent font-medium">
-            En cours : Tome {item.currentVolume}
-          </span>
+          {/* Progress bar */}
+          <div className="flex items-center gap-2.5">
+            <div className="flex-1 h-1 rounded-full overflow-hidden" style={{ background: 'rgba(42,42,58,0.5)' }}>
+              <div
+                className="h-full rounded-full"
+                style={{
+                  width: `${readPct}%`,
+                  background: isFinished
+                    ? 'linear-gradient(90deg, #34d399, #6ee7b7)'
+                    : 'linear-gradient(90deg, #7c6af7, #9585f8)',
+                  boxShadow: isFinished
+                    ? '0 0 8px rgba(52,211,153,0.45)'
+                    : '0 0 8px rgba(124,106,247,0.45)',
+                }}
+              />
+            </div>
+            <span className="text-[11px] text-[#5e5e72] whitespace-nowrap">
+              {item.readVolumes}/{item.ownedVolumes} · {readPct}%
+            </span>
+          </div>
         </div>
-      )}
-      {isFinished && (
-        <div className="flex items-center gap-2 mb-3 px-2 py-1.5 rounded-lg bg-emerald-400/10 border border-emerald-400/20">
-          <CheckCircle2 size={12} className="text-emerald-400" />
-          <span className="text-xs text-emerald-400 font-medium">
-            Série possédée terminée !
-          </span>
-        </div>
-      )}
-
-      {/* Progress */}
-      <div>
-        <div className="flex items-center justify-between mb-1.5">
-          <span className="text-xs text-text-muted">
-            {item.readVolumes} lu{item.readVolumes > 1 ? 's' : ''} / {item.ownedVolumes} possédé{item.ownedVolumes > 1 ? 's' : ''}
-          </span>
-          <span className={cn(
-            'text-xs font-semibold',
-            isFinished ? 'text-emerald-400' : 'text-accent',
-          )}>
-            {readPct}%
-          </span>
-        </div>
-        <div className="h-2 rounded-full bg-bg-elevated overflow-hidden">
-          <div
-            className={cn(
-              'h-full rounded-full transition-all duration-500',
-              isFinished
-                ? 'bg-gradient-to-r from-emerald-500 to-emerald-400'
-                : 'bg-gradient-to-r from-accent to-accent-hover',
-            )}
-            style={{ width: `${readPct}%` }}
-          />
-        </div>
-        <p className="text-xs text-text-muted mt-1.5">
-          {item.totalVolumes} volumes au total
-        </p>
       </div>
     </div>
   )

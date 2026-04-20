@@ -21,9 +21,9 @@ const locationColumns: ColumnDef<Location>[] = [
   },
   {
     key: 'volumeCount',
-    header: '',
+    header: 'Vol.',
     align: 'center',
-    width: 'w-14',
+    width: 'w-20',
     cell: row => <CountCell count={row.volumeCount} />,
   },
 ]
@@ -52,9 +52,9 @@ const editionColumns: ColumnDef<Edition>[] = [
   },
   {
     key: 'volumeCount',
-    header: '',
+    header: 'Vol.',
     align: 'center',
-    width: 'w-14',
+    width: 'w-20',
     cell: row => <CountCell count={row.volumeCount} />,
   },
 ]
@@ -69,9 +69,9 @@ const genreColumns: ColumnDef<Genre>[] = [
   },
   {
     key: 'seriesCount',
-    header: '',
+    header: 'Séries',
     align: 'center',
-    width: 'w-14',
+    width: 'w-20',
     cell: row => <CountCell count={row.seriesCount} />,
   },
 ]
@@ -86,9 +86,9 @@ const audienceColumns: ColumnDef<AudienceData>[] = [
   },
   {
     key: 'seriesCount',
-    header: '',
+    header: 'Séries',
     align: 'center',
-    width: 'w-14',
+    width: 'w-20',
     cell: row => <CountCell count={row.seriesCount} />,
   },
 ]

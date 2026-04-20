@@ -17,9 +17,9 @@ const columns: ColumnDef<Buyer>[] = [
   },
   {
     key: 'volumeCount',
-    header: '',
+    header: 'Vol.',
     align: 'center',
-    width: 'w-14',
+    width: 'w-20',
     cell: row => <CountCell count={row.volumeCount} />,
   },
 ]

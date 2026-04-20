@@ -6,7 +6,7 @@ import { PageHeader } from '@/components/layout/PageHeader'
 import { DataTable, type ColumnDef, type FilterDef } from '@/components/data-table/DataTable'
 import {
   PrimaryCell, RefCell, CountCell,
-  AudienceCell, AuthorsCell,
+  AudienceCell, AuthorsCellCompact,
 } from '@/components/data-table/cells'
 import { SeriesStatusBadge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
@@ -56,7 +56,7 @@ const columns: ColumnDef<SeriesRow>[] = [
     key: 'authors',
     header: 'Auteurs',
     width: 'w-48',
-    cell: row => <AuthorsCell authors={row.authors} />,
+    cell: row => <AuthorsCellCompact authors={row.authors} />,
   },
   {
     key: 'status',
@@ -67,9 +67,9 @@ const columns: ColumnDef<SeriesRow>[] = [
   },
   {
     key: 'volumeCount',
-    header: '',
+    header: 'Vol.',
     align: 'center',
-    width: 'w-14',
+    width: 'w-20',
     cell: row => <CountCell count={row.volumeCount} />,
   },
 ]

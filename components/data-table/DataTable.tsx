@@ -51,7 +51,7 @@ export function DataTableToolbar({
   extra,
 }: DataTableToolbarProps) {
   return (
-    <div className="flex flex-wrap items-center gap-2 p-3 border-b border-bg-border bg-bg-secondary rounded-t-xl">
+    <div className="flex flex-wrap items-center gap-3 px-4 py-3 border-b border-bg-border" style={{ background: 'rgba(7,7,14,0.55)' }}>
       <SearchInput
         value={search}
         onChange={onSearch}
@@ -97,25 +97,24 @@ function HeaderCell<T>({
   return (
     <th
       className={cn(
-        'px-3 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-text-muted border-b border-bg-border bg-bg-secondary',
+        'px-4 py-3 text-left text-[11px] font-semibold uppercase tracking-[0.07em] text-text-muted border-b border-bg-border',
         col.align === 'center' && 'text-center',
         col.align === 'right' && 'text-right',
-        col.sortable && 'cursor-pointer select-none hover:text-text-secondary group',
-        col.width,
+        col.sortable && 'cursor-pointer select-none hover:text-text-secondary transition-colors group',
         col.headerClassName,
       )}
       onClick={() => col.sortable && onSort(col.key)}
     >
-      <span className="inline-flex items-center gap-1">
+      <span className="inline-flex items-center gap-1.5">
         {col.header}
         {col.sortable && (
-          <span className={cn('transition-colors', active ? 'text-accent' : 'text-text-disabled group-hover:text-text-muted')}>
+          <span className={cn('transition-colors', active ? 'text-accent' : 'text-text-muted group-hover:text-text-secondary')}>
             {active && dir === 'asc' ? (
-              <ChevronUp size={12} />
+              <ChevronUp size={11} />
             ) : active && dir === 'desc' ? (
-              <ChevronDown size={12} />
+              <ChevronDown size={11} />
             ) : (
-              <ChevronsUpDown size={12} />
+              <ChevronsUpDown size={11} />
             )}
           </span>
         )}
@@ -233,7 +232,7 @@ export function DataTable<T>({
   }, [filtered, page, pageSize])
 
   return (
-    <div className={cn('rounded-xl border border-bg-border overflow-hidden', className)}>
+    <div className={cn('rounded-[14px] overflow-hidden', className)} style={{ background: 'rgba(14,14,22,0.72)', backdropFilter: 'blur(20px) saturate(150%)', border: '1px solid rgba(42,42,58,0.7)' }}>
       <DataTableToolbar
         search={search}
         onSearch={handleSearch}
@@ -247,7 +246,12 @@ export function DataTable<T>({
 
       {/* Scroll wrapper */}
       <div className="overflow-x-auto scrollbar-thin">
-        <table className="min-w-full">
+        <table className="min-w-full table-fixed">
+          <colgroup>
+            {columns.map(col => (
+              <col key={col.key} className={col.width ?? 'w-auto'} />
+            ))}
+          </colgroup>
           <thead>
             <tr>
               {columns.map(col => (
@@ -267,7 +271,7 @@ export function DataTable<T>({
                 <tr
                   key={keyExtractor(row)}
                   className={cn(
-                    'hover:bg-bg-hover transition-colors group',
+                    'row-hover transition-colors group',
                     rowClassName?.(row),
                   )}
                 >
@@ -275,7 +279,7 @@ export function DataTable<T>({
                     <td
                       key={col.key}
                       className={cn(
-                        'px-3 py-2.5 text-sm text-text-secondary',
+                        'px-4 py-3 text-sm text-text-secondary',
                         col.align === 'center' && 'text-center',
                         col.align === 'right' && 'text-right',
                         col.cellClassName,
@@ -293,7 +297,7 @@ export function DataTable<T>({
 
       {/* Pagination */}
       {filtered.length > pageSize && (
-        <div className="px-4 py-3 border-t border-bg-border bg-bg-secondary">
+        <div className="px-4 py-3 border-t" style={{ borderColor: 'rgba(42,42,58,0.4)' }}>
           <Pagination
             page={page}
             pageSize={pageSize}

@@ -32,9 +32,9 @@ const columns: ColumnDef<Publisher>[] = [
   },
   {
     key: 'seriesCount',
-    header: '',
+    header: 'Séries',
     align: 'center',
-    width: 'w-14',
+    width: 'w-20',
     cell: row => <CountCell count={row.seriesCount} />,
   },
 ]

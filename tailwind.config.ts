@@ -9,22 +9,26 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Ubuntu', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        sans:  ['Ubuntu', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        serif: ['Metamorphous', 'Georgia', 'serif'],
+        mono:  ['Space Grotesk', 'ui-sans-serif', 'sans-serif'],
       },
       colors: {
         bg: {
-          DEFAULT: '#0d0d11',
-          secondary: '#13131a',
-          card: '#18181f',
-          elevated: '#1e1e28',
+          DEFAULT: '#09090f',
+          secondary: '#0d0d15',
+          card: 'rgba(14,14,22,0.72)',
+          elevated: 'rgba(20,20,32,0.80)',
           hover: '#22222e',
-          border: '#2a2a38',
+          border: '#2a2a3a',
         },
         accent: {
           DEFAULT: '#7c6af7',
           hover: '#9585f8',
-          muted: '#7c6af720',
-          border: '#7c6af730',
+          muted: 'rgba(124,106,247,0.20)',
+          border: 'rgba(124,106,247,0.30)',
+          crimson: '#c4445a',
+          gold: '#c49a3a',
         },
         text: {
           primary: '#f0f0f4',
@@ -39,9 +43,14 @@ const config: Config = {
         '2xl': '1.25rem',
       },
       boxShadow: {
-        card: '0 1px 2px 0 rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.04)',
-        'card-hover': '0 4px 12px 0 rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.06)',
-        glow: '0 0 20px 0 rgba(124,106,247,0.2)',
+        card: '0 2px 8px rgba(0,0,0,0.3), 0 0 0 1px rgba(255,255,255,0.02)',
+        'card-hover': '0 8px 32px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.04)',
+        glow: '0 0 20px rgba(124,106,247,0.2)',
+        'glow-sm': '0 0 12px rgba(124,106,247,0.15)',
+        'glow-lg': '0 0 32px rgba(124,106,247,0.35)',
+      },
+      backdropBlur: {
+        xs: '4px',
       },
       keyframes: {
         'fade-in': {
@@ -56,11 +65,16 @@ const config: Config = {
           '0%': { opacity: '0', transform: 'scale(0.97)' },
           '100%': { opacity: '1', transform: 'scale(1)' },
         },
+        'page-enter': {
+          '0%': { opacity: '0', transform: 'translateY(10px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
       },
       animation: {
         'fade-in': 'fade-in 0.2s ease-out',
         'slide-in-left': 'slide-in-left 0.2s ease-out',
         'scale-in': 'scale-in 0.15s ease-out',
+        'page-enter': 'page-enter 0.3s cubic-bezier(0.16,1,0.3,1) both',
       },
     },
   },

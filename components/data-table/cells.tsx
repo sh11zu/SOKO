@@ -24,15 +24,15 @@ export function CountCell({ count, className }: { count: number; className?: str
   )
 }
 
-// Cellule auteurs avec rôles
+// Cellule auteurs avec rôles (inline compact)
 export function AuthorsCell({ authors }: { authors: AuthorRef[] }) {
   return (
-    <div className="flex flex-col gap-1">
+    <div className="flex items-center gap-2 flex-wrap">
       {authors.map(a => (
-        <div key={a.id} className="flex items-center gap-1.5">
+        <span key={a.id} className="flex items-center gap-1" title={`${a.name} — ${a.role}`}>
           <RoleBadge role={a.role} />
-          <span className="text-xs text-text-secondary truncate max-w-[120px]">{a.name}</span>
-        </div>
+          <span className="text-xs text-text-secondary">{a.name.split(' ').pop()}</span>
+        </span>
       ))}
     </div>
   )

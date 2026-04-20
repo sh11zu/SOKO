@@ -23,6 +23,7 @@ export default function ReadingListPage() {
 
   return (
     <AppShell>
+      <div className="page-enter">
       <PageHeader
         title="Pile à lire"
         description={`${READING_LIST.length} séries dans la pile de lecture`}
@@ -51,7 +52,7 @@ export default function ReadingListPage() {
               <p className="text-xs font-semibold uppercase tracking-widest text-text-muted mb-3">
                 En cours ({inProgress.length})
               </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
                 {inProgress.map(item => (
                   <ReadingProgressCard key={item.id} item={item} />
                 ))}
@@ -63,7 +64,7 @@ export default function ReadingListPage() {
               <p className="text-xs font-semibold uppercase tracking-widest text-emerald-400/70 mb-3">
                 Terminées ({finished.length})
               </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
                 {finished.map(item => (
                   <ReadingProgressCard key={item.id} item={item} />
                 ))}
@@ -72,6 +73,7 @@ export default function ReadingListPage() {
           )}
         </div>
       )}
+      </div>
     </AppShell>
   )
 }

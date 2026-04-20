@@ -30,27 +30,41 @@ function SidebarItem({ item, active }: SidebarItemProps) {
     <Link
       href={item.href}
       className={cn(
-        'group flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-150',
+        'group relative flex items-center gap-2.5 px-2.5 py-[7px] rounded-[10px] text-[13px] font-medium transition-all duration-150',
         active
-          ? 'bg-accent/15 text-accent border border-accent/20'
-          : 'text-text-secondary hover:text-text-primary hover:bg-bg-hover border border-transparent',
+          ? 'text-[#7c6af7] border border-[rgba(124,106,247,0.22)]'
+          : 'text-[#9898ac] hover:text-[#f0f0f4] border border-transparent hover:bg-white/[0.04]',
       )}
+      style={active ? {
+        background: 'linear-gradient(90deg, rgba(124,106,247,0.16) 0%, rgba(124,106,247,0.04) 100%)',
+        boxShadow: '0 0 18px rgba(124,106,247,0.1)',
+      } : undefined}
     >
+      {/* Active left accent bar */}
+      {active && (
+        <span
+          className="absolute left-0 top-[18%] bottom-[18%] w-0.5 rounded-r bg-[#7c6af7]"
+          style={{ boxShadow: '0 0 8px #7c6af7' }}
+        />
+      )}
+
       <Icon
-        size={16}
+        size={15}
         className={cn(
           'shrink-0 transition-colors',
-          active ? 'text-accent' : 'text-text-muted group-hover:text-text-secondary',
+          active ? 'text-[#7c6af7]' : 'text-[#5e5e72] group-hover:text-[#9898ac]',
         )}
       />
       <span className="flex-1 truncate">{item.label}</span>
       {item.count !== undefined && (
-        <span className={cn(
-          'inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full text-xs font-medium',
-          active
-            ? 'bg-accent/20 text-accent'
-            : 'bg-bg-elevated text-text-muted',
-        )}>
+        <span
+          className={cn(
+            'pill-pop inline-flex items-center justify-center min-w-[26px] h-5 px-1.5 rounded-full text-[11px] font-semibold border',
+            active
+              ? 'bg-[rgba(124,106,247,0.15)] text-[#7c6af7] border-[rgba(124,106,247,0.28)]'
+              : 'bg-[rgba(20,20,32,0.8)] text-[#5e5e72] border-[#2a2a3a]',
+          )}
+        >
           {item.count}
         </span>
       )}
@@ -66,8 +80,8 @@ interface SidebarSectionProps {
 
 function SidebarSection({ label, items, pathname }: SidebarSectionProps) {
   return (
-    <div className="space-y-0.5">
-      <p className="px-3 mb-2 text-xs font-semibold uppercase tracking-widest text-text-muted select-none">
+    <div className="space-y-px">
+      <p className="px-2 pb-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#3a3a4a] select-none">
         {label}
       </p>
       {items.map(item => (
@@ -85,18 +99,42 @@ export function Sidebar() {
   const pathname = usePathname()
 
   return (
-    <aside className="flex flex-col h-full w-60 bg-bg-secondary border-r border-bg-border">
+    <aside
+      className="flex flex-col h-full shrink-0"
+      style={{
+        width: 240,
+        background: 'rgba(7,7,14,0.88)',
+        backdropFilter: 'blur(28px) saturate(180%)',
+        borderRight: '1px solid rgba(42,42,58,0.55)',
+        zIndex: 10,
+      }}
+    >
       {/* Logo */}
-      <div className="flex items-center gap-3 px-5 h-14 border-b border-bg-border shrink-0">
-        <div className="w-7 h-7 rounded-lg bg-accent/20 border border-accent/30 flex items-center justify-center">
-          <BookText size={14} className="text-accent" />
+      <div
+        className="flex items-center gap-2.5 px-3.5 h-14 shrink-0"
+        style={{ borderBottom: '1px solid rgba(42,42,58,0.45)' }}
+      >
+        <div
+          className="w-[30px] h-[30px] rounded-[10px] shrink-0 flex items-center justify-center"
+          style={{
+            background: 'linear-gradient(135deg, rgba(124,106,247,0.3), rgba(124,106,247,0.08))',
+            border: '1px solid rgba(124,106,247,0.38)',
+            boxShadow: '0 0 18px rgba(124,106,247,0.22)',
+          }}
+        >
+          <BookText size={14} className="text-[#7c6af7]" />
         </div>
-        <span className="font-bold text-lg tracking-tight text-text-primary">SOKO</span>
-        <ChevronRight size={14} className="text-text-muted ml-auto" />
+        <span
+          className="flex-1 text-[19px] text-[#f0f0f4] select-none"
+          style={{ fontFamily: "'Metamorphous', serif", letterSpacing: '-0.02em' }}
+        >
+          SOKO
+        </span>
+        <ChevronRight size={13} className="text-[#5e5e72]" />
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-6 scrollbar-thin">
+      <nav className="flex-1 overflow-y-auto px-2 py-3 space-y-[18px] scrollbar-thin">
         {NAV_SECTIONS.map(section => (
           <SidebarSection
             key={section.label}
@@ -107,21 +145,30 @@ export function Sidebar() {
         ))}
       </nav>
 
-      {/* Footer */}
-      <div className="px-3 py-3 border-t border-bg-border shrink-0">
-        <div className="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-bg-hover cursor-pointer group">
-          <div className="w-7 h-7 rounded-full bg-accent/20 border border-accent/30 flex items-center justify-center shrink-0">
-            <span className="text-xs font-bold text-accent">E</span>
+      {/* Footer user */}
+      <div
+        className="px-2 py-2.5 shrink-0"
+        style={{ borderTop: '1px solid rgba(42,42,58,0.45)' }}
+      >
+        <div className="flex items-center gap-2.5 px-2.5 py-[7px] rounded-[10px] cursor-pointer group transition-colors hover:bg-white/[0.04]">
+          <div
+            className="w-7 h-7 rounded-full shrink-0 flex items-center justify-center text-[11px] font-bold text-[#7c6af7]"
+            style={{
+              background: 'linear-gradient(135deg, rgba(124,106,247,0.28), rgba(124,106,247,0.08))',
+              border: '1px solid rgba(124,106,247,0.3)',
+            }}
+          >
+            E
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-medium text-text-primary truncate">Ethan</p>
-            <p className="text-xs text-text-muted truncate">Admin</p>
+            <p className="text-xs font-semibold text-[#f0f0f4] truncate">Ethan</p>
+            <p className="text-[10px] text-[#5e5e72] truncate">Admin</p>
           </div>
           <button
             title="Se déconnecter"
-            className="opacity-0 group-hover:opacity-100 transition-opacity p-1 rounded text-text-muted hover:text-rose-400"
+            className="opacity-0 group-hover:opacity-100 transition-opacity p-1 rounded text-[#5e5e72] hover:text-rose-400"
           >
-            <LogOut size={14} />
+            <LogOut size={13} />
           </button>
         </div>
       </div>

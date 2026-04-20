@@ -33,6 +33,7 @@ export default function WishlistPage() {
 
   return (
     <AppShell>
+      <div className="page-enter">
       <PageHeader
         title="Wishlist"
         description={`${WISHLIST.length} volumes ou séries souhaités`}
@@ -62,12 +63,13 @@ export default function WishlistPage() {
           icon={<Heart size={20} />}
         />
       ) : (
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 animate-fade-in">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
           {filtered.map(item => (
             <WishlistCard key={item.id} item={item} />
           ))}
         </div>
       )}
+      </div>
     </AppShell>
   )
 }

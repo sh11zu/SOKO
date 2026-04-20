@@ -38,6 +38,7 @@ export default function LibraryPage() {
 
   return (
     <AppShell>
+      <div className="page-enter">
       <PageHeader
         title="Mangathèque"
         description={`${LIBRARY_SERIES.length} séries dans la collection`}
@@ -73,16 +74,15 @@ export default function LibraryPage() {
             Réinitialiser
           </button>
         )}
-        <span className="ml-auto text-xs text-text-muted">{filtered.length} résultats</span>
+        <span className="ml-auto text-xs text-[#5e5e72]">{filtered.length} résultats</span>
       </div>
 
-      {/* Grille */}
       {filtered.length === 0 ? (
-        <div className="flex items-center justify-center py-24 text-text-muted text-sm">
+        <div className="flex items-center justify-center py-24 text-[#5e5e72] text-sm">
           Aucune série ne correspond à votre recherche.
         </div>
       ) : (
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 animate-fade-in">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3">
           {filtered.map(series => (
             <SeriesLibraryCard
               key={series.id}
@@ -92,6 +92,7 @@ export default function LibraryPage() {
           ))}
         </div>
       )}
+      </div>
     </AppShell>
   )
 }
