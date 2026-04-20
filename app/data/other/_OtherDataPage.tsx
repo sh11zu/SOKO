@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/Button'
 import { DataTable, type ColumnDef } from '@/components/data-table/DataTable'
 import { PrimaryCell, CountCell } from '@/components/data-table/cells'
 import { Badge } from '@/components/ui/Badge'
-import type { Location, Edition, Genre } from '@/types'
+import type { Location, Edition, Genre, AudienceData } from '@/types'
 
 // ---- Emplacements ----
 const locationColumns: ColumnDef<Location>[] = [
@@ -76,27 +76,47 @@ const genreColumns: ColumnDef<Genre>[] = [
   },
 ]
 
-type TabValue = 'locations' | 'editions' | 'genres'
+// ---- Publics ----
+const audienceColumns: ColumnDef<AudienceData>[] = [
+  {
+    key: 'name',
+    header: 'Public',
+    sortable: true,
+    cell: row => <PrimaryCell main={row.name} />,
+  },
+  {
+    key: 'seriesCount',
+    header: '',
+    align: 'center',
+    width: 'w-14',
+    cell: row => <CountCell count={row.seriesCount} />,
+  },
+]
+
+type TabValue = 'locations' | 'editions' | 'genres' | 'audiences'
 
 interface Props {
   locations: Location[]
   editions: Edition[]
   genres: Genre[]
+  audiences: AudienceData[]
 }
 
-export function OtherDataPage({ locations, editions, genres }: Props) {
+export function OtherDataPage({ locations, editions, genres, audiences }: Props) {
   const [tab, setTab] = useState<TabValue>('locations')
 
   const tabs = [
     { value: 'locations', label: 'Emplacements', count: locations.length },
     { value: 'editions',  label: 'Éditions',     count: editions.length },
     { value: 'genres',    label: 'Genres',        count: genres.length },
+    { value: 'audiences', label: 'Publics',       count: audiences.length },
   ]
 
   const addLabels: Record<TabValue, string> = {
     locations: 'Emplacement',
     editions:  'Édition',
     genres:    'Genre',
+    audiences: 'Public',
   }
 
   return (
@@ -145,6 +165,15 @@ export function OtherDataPage({ locations, editions, genres }: Props) {
           keyExtractor={row => row.id}
           searchKeys={['name']}
           emptyTitle="Aucun genre"
+        />
+      )}
+      {tab === 'audiences' && (
+        <DataTable
+          data={audiences}
+          columns={audienceColumns}
+          keyExtractor={row => row.id}
+          searchKeys={['name']}
+          emptyTitle="Aucun public"
         />
       )}
     </AppShell>

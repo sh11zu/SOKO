@@ -4,7 +4,7 @@
 
 import type { RowDataPacket } from 'mysql2'
 import pool from '@/lib/db'
-import type { Location, Edition, Genre, EditionType } from '@/types'
+import type { Location, Edition, Genre, AudienceData, EditionType } from '@/types'
 
 // ---- Emplacements ----
 
@@ -84,6 +84,33 @@ export async function getGenres(): Promise<Genre[]> {
     LEFT JOIN series_genres sg ON sg.genre_id = g.id
     GROUP BY g.id, g.name
     ORDER BY g.name ASC
+  `)
+
+  return rows.map(row => ({
+    id:          row.id,
+    name:        row.name,
+    seriesCount: Number(row.series_count),
+  }))
+}
+
+// ---- Publics ----
+
+interface AudienceRow extends RowDataPacket {
+  id: number
+  name: string
+  series_count: number
+}
+
+export async function getAudiences(): Promise<AudienceData[]> {
+  const [rows] = await pool.query<AudienceRow[]>(`
+    SELECT
+      a.id,
+      a.name,
+      COUNT(DISTINCT s.id) AS series_count
+    FROM audiences a
+    LEFT JOIN series s ON s.audience_id = a.id
+    GROUP BY a.id, a.name
+    ORDER BY a.name ASC
   `)
 
   return rows.map(row => ({

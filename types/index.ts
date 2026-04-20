@@ -63,6 +63,12 @@ export interface Genre {
   seriesCount: number
 }
 
+export interface AudienceData {
+  id: number
+  name: string
+  seriesCount: number
+}
+
 export interface Location {
   id: number
   name: string
